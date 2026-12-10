@@ -60,8 +60,8 @@ class StrategyScaffoldTests(unittest.TestCase):
 
         self.assertIs(config["dry_run"], True)
         self.assertEqual(config["trading_mode"], "spot")
-        self.assertFalse(config["telegram"]["enabled"])
-        self.assertFalse(config["api_server"]["enabled"])
+        self.assertNotIn("telegram", config)
+        self.assertNotIn("api_server", config)
         self.assertEqual(config["exchange"]["key"], "")
         self.assertEqual(config["exchange"]["secret"], "")
         self.assertEqual(pairlist["exchange"]["pair_whitelist"], ["BTC/USDT", "ETH/USDT"])
